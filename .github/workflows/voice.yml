@@ -8,8 +8,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install edge-tts
-      - run: edge-tts --voice hi-IN-SwaraNeural --text "नमस्ते, यह हमारे चैनल की पहली आवाज़ है।" --write-media voice.mp3
+      - run: edge-tts --voice hi-IN-SwaraNeural --pitch=-8Hz --rate=-5% --text "नमस्ते, यह हमारे चैनल की पहली आवाज़ है।" --write-media voice.mp3
+      - run: edge-tts --voice hi-IN-MadhurNeural --pitch=-10Hz --rate=-5% --text "नमस्ते, मैं इस कहानी का दूसरा किरदार हूँ।" --write-media voice2.mp3
       - uses: actions/upload-artifact@v4
         with:
           name: voice
-          path: voice.mp3
+          path: "*.mp3"
