@@ -7,6 +7,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+                - uses: actions/checkout@v4
+        with:
+          repository: harry0703/MoneyPrinterTurbo
+          path: tools/mpt
       - name: fix-names
         run: |
           for f in make_video.py write_script.py topic.txt script.txt; do
