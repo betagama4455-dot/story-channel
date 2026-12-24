@@ -5,11 +5,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: fix-names
+        run: |
+          for f in make_video.py write_script.py topic.txt script.txt; do
+            new=$(ls "${f%.*}"*."${f##*.}" 2>/dev/null | while read -r x; do echo "$(git log -1 --format=%ct -- "$x") $x"; done | sort -n | tail -1 | cut -d' ' -f2-)
+            if [ -n "$new" ] && [ "$new" != "$f" ]; then cp "$new" "$f"; fi
+          done
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-noto-core libfribidi0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install edge-tts pillow
+      - run: python write_script.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - run: python make_video.py
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
